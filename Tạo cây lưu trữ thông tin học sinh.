@@ -1,0 +1,91 @@
+#include <iostream>
+
+using namespace std;
+
+struct Hocsinh{
+    string Hodem, Ten;
+    bool Gioitinh;
+    int Ngay, Thang, Nam;
+    double Toan, Van, Ly, Hoa, Anh, Sinh;
+};
+
+void InputElement(Hocsinh &x) {
+    getline(cin>>ws, x.Hodem);
+    getline(cin>>ws, x.Ten);
+    cin >> x.Gioitinh;
+    cin >> x.Ngay >> x.Thang >> x.Nam;
+    cin >> x.Toan >> x.Van >> x.Ly >> x.Hoa >> x.Anh >> x.Sinh;
+}
+
+void OutputElement(Hocsinh hs) {
+    cout << hs.Hodem
+            << ' ' << hs.Ten
+            << '\t' << hs.Gioitinh
+            << '\t' << hs.Ngay
+            << '/' << hs.Thang
+            << '/' << hs.Nam
+            << '\t' << hs.Toan
+            << '\t' << hs.Van
+            << '\t' << hs.Ly
+            << '\t' << hs.Hoa
+            << '\t' << hs.Anh
+            << '\t' << hs.Sinh << endl;
+}
+
+struct TNode {
+    Hocsinh data;
+    TNode * left, * right;
+};
+
+typedef TNode * TREE;
+
+void CreateTree(TREE &r) {
+    r = NULL;
+}
+
+TNode * CreateTNode(Hocsinh x) {
+    TNode * p = new TNode;
+    if (p == NULL) exit(1);
+    p->data = x;
+    p->left = NULL;
+    p->right = NULL;
+    return p;
+}
+
+void insert(TREE& root, Hocsinh x){
+    if(root == nullptr){
+        root = CreateTNode(x);
+        return;
+    }
+
+    if(x.Ten < root->data.Ten || (x.Ten == root->data.Ten && x.Hodem < root->data.Hodem)){
+        insert(root->left, x);
+    }
+    else if(x.Ten > root->data.Ten || (x.Ten == root->data.Ten && x.Hodem > root->data.Hodem)){
+        insert(root->right, x);
+    }
+}
+
+void LNR(TREE root){
+    if(root == nullptr) return;
+    LNR(root->left);
+    OutputElement(root->data);
+    LNR(root->right);
+}
+
+
+int main(){
+    ios_base::sync_with_stdio(0);
+    cin.tie(0);
+    TREE root;
+    CreateTree(root);
+    int n;
+    cin >> n;
+    for(int i = 0; i < n; i++){
+        Hocsinh x;
+        InputElement(x);
+        insert(root, x);
+    }
+    LNR(root);
+    return 0;
+}
